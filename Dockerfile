@@ -107,11 +107,9 @@ LABEL maintainer="thelamer"
 ENV DISPLAY=:1 \
     PERL5LIB=/usr/local/bin \
     HOME=/config \
-    START_DOCKER=true \
     PULSE_RUNTIME_PATH=/defaults \
     SELKIES_INTERPOSER=/usr/lib/selkies_input_interposer.so \
     SELKIES_WEBCAM_INTERPOSER=/usr/lib/selkies_v4l2_interposer.so \
-    NVIDIA_DRIVER_CAPABILITIES=all \
     DISABLE_DRI3=false \
     SELKIES_ENCODER="h264enc,h265enc,vp8enc,vp9enc,av1enc,jpeg" \
     SELKIES_ENABLE_BASIC_AUTH=false \
@@ -119,7 +117,6 @@ ENV DISPLAY=:1 \
     SELKIES_ALLOWED_ORIGINS="*" \
     SELKIES_RATE_CONTROL_MODE="crf,cbr" \
     SHELL=/bin/bash \
-    __GL_SYNC_TO_VBLANK=0 \
     TITLE=Selkies
 
 RUN \
@@ -134,39 +131,25 @@ RUN \
     '/locale/d' \
     /etc/dpkg/dpkg.cfg.d/excludes && \
   echo "**** install deps ****" && \
-  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | tee /usr/share/keyrings/docker.asc >/dev/null && \
-  echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker.asc] https://download.docker.com/linux/ubuntu resolute stable" > /etc/apt/sources.list.d/docker.list && \
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
   apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
     at-spi2-core \
     breeze-cursor-theme \
     ca-certificates \
-    cmake \
     console-data \
-    containerd.io \
     cups-client \
     cups-daemon \
     cups-filters \
     dbus-x11 \
-    docker-buildx-plugin \
-    docker-ce \
-    docker-ce-cli \
-    docker-compose-plugin \
     dunst \
     file \
     fonts-noto-cjk \
     fonts-noto-color-emoji \
     fonts-noto-core \
     foot \
-    fuse-overlayfs \
-    g++ \
-    gcc \
     gir1.2-atspi-2.0 \
     gir1.2-gtk-3.0 \
-    git \
-    i965-va-driver-shaders \
-    intel-media-va-driver-non-free \
     iproute2 \
     kbd \
     labwc \
@@ -186,10 +169,6 @@ RUN \
     libnginx-mod-http-fancyindex \
     libnotify-bin \
     libnss3 \
-    libnvidia-egl-wayland1 \
-    libnvidia-egl-gbm1 \
-    libnvidia-egl-xcb1 \
-    libnvidia-egl-xlib1 \
     libopus0 \
     libp11-kit0 \
     libpam0g \
@@ -214,12 +193,10 @@ RUN \
     libxfixes3 \
     libxfont2 \
     libxinerama1 \
-    libxkbcommon-dev \
     libxkbcommon-x11-0 \
     libxshmfence1 \
     libxtst6 \
     locales-all \
-    make \
     mesa-libgallium \
     mesa-va-drivers \
     mesa-vulkan-drivers \
@@ -260,11 +237,6 @@ RUN \
     xsel \
     xserver-common \
     xserver-xorg-core \
-    xserver-xorg-video-amdgpu \
-    xserver-xorg-video-ati \
-    xserver-xorg-video-intel \
-    xserver-xorg-video-nouveau \
-    xserver-xorg-video-qxl \
     xsettingsd \
     xterm \
     xutils \
@@ -339,17 +311,7 @@ RUN \
   curl -o \
     /usr/share/icons/hicolor/192x192/apps/steam.png -L \
     "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/steam-logo.png" && \
-  echo "**** dind support ****" && \
-  useradd -U dockremap && \
-  usermod -G dockremap dockremap && \
-  echo 'dockremap:165536:65536' >> /etc/subuid && \
-  echo 'dockremap:165536:65536' >> /etc/subgid && \
-  curl -o \
-  /usr/local/bin/dind -L \
-    https://raw.githubusercontent.com/moby/moby/master/hack/dind && \
-  chmod +x /usr/local/bin/dind && \
   echo 'hosts: files dns' > /etc/nsswitch.conf && \
-  usermod -aG docker abc && \
   echo "**** theme ****" && \
   curl -s https://raw.githubusercontent.com/thelamer/lang-stash/master/theme.tar.gz \
     | tar xzvf - -C /usr/share/themes/Clearlooks/openbox-3/ && \

@@ -2,6 +2,8 @@
 
 # project information
 project_name: baseimage-selkies
+changelogs:
+  - {date: "26.11.26:", desc: "Remove Docker-in-Docker, build tools, and non-RK3588 GPU drivers from the runtime image."}
 full_custom_readme: |
   {% raw -%}
   Up to date documentation is available [here](https://github.com/linuxserver/docker-baseimage-selkies/blob/master/README.md).
