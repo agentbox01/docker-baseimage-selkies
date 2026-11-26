@@ -11,11 +11,9 @@ LABEL maintainer="thelamer"
 # env
 ENV DISPLAY=:1 \
     HOME=/config \
-    START_DOCKER=true \
     SELKIES_INTERPOSER=/usr/lib/selkies_input_interposer.so \
     SELKIES_WEBCAM_INTERPOSER=/usr/lib/selkies_v4l2_interposer.so \
     FAKE_UDEV_LIB=/opt/lib/libudev.so.1.0.0-fake \
-    NVIDIA_DRIVER_CAPABILITIES=all \
     DISABLE_DRI3=false \
     SELKIES_ENCODER="h264enc,h265enc,vp8enc,vp9enc,av1enc,jpeg" \
     SELKIES_ENABLE_BASIC_AUTH=false \
@@ -26,7 +24,6 @@ ENV DISPLAY=:1 \
     SELKIES_RATE_CONTROL_MODE="crf,cbr" \
     QT_QPA_PLATFORMTHEME=gtk3 \
     SHELL=/bin/bash \
-    __GL_SYNC_TO_VBLANK=0 \
     TITLE=Selkies
 
 RUN \
@@ -56,17 +53,13 @@ RUN \
     fonts-noto-color-emoji \
     fonts-noto-core \
     foot \
-    fuse-overlayfs \
     gir1.2-atspi-2.0 \
     gir1.2-gtk-3.0 \
-    git \
     glib-networking \
     gtk-update-icon-cache \
     gvfs \
     gvfs-daemons \
     htop \
-    i965-va-driver-shaders \
-    intel-media-va-driver-non-free \
     iproute2 \
     iptables \
     iputils-ping \
@@ -96,10 +89,6 @@ RUN \
     libjpeg-turbo8 \
     libnotify-bin \
     libnss3 \
-    libnvidia-egl-wayland1 \
-    libnvidia-egl-gbm1 \
-    libnvidia-egl-xcb1 \
-    libnvidia-egl-xlib1 \
     libopenjp2-7 \
     libopus0 \
     libp11-kit0 \
@@ -135,7 +124,6 @@ RUN \
     libxfixes3 \
     libxfont2 \
     libxinerama1 \
-    libxkbcommon-dev \
     libxkbcommon-x11-0 \
     libxshmfence1 \
     libxss1 \
@@ -242,18 +230,7 @@ RUN \
   curl -o \
     /usr/share/icons/hicolor/192x192/apps/steam.png -L \
     "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/steam-logo.png" && \
-  echo "**** dind support ****" && \
-  useradd -U dockremap && \
-  usermod -G dockremap dockremap && \
-  echo 'dockremap:165536:65536' >> /etc/subuid && \
-  echo 'dockremap:165536:65536' >> /etc/subgid && \
-  curl -o \
-  /usr/local/bin/dind -L \
-    https://raw.githubusercontent.com/moby/moby/master/hack/dind && \
-  chmod +x /usr/local/bin/dind && \
   echo 'hosts: files dns' > /etc/nsswitch.conf && \
-  groupadd -f docker && \
-  usermod -aG docker abc && \
   echo "**** install the selkies bundle ****" && \
   BUNDLE_PATTERN='^selkies-.+-x86_64-linux-gnu[.]tar[.]gz$' && \
   if [ -z "${SELKIES_RELEASE}" ]; then \
