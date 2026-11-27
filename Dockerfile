@@ -123,8 +123,12 @@ RUN \
   echo "**** dev deps ****" && \
   apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
+    g++ \
+    gcc \
     libcairo2-dev \
+    libffi-dev \
     libgirepository-2.0-dev \
+    make \
     python3-dev && \
   echo "**** enable locales ****" && \
   sed -i \
@@ -210,6 +214,7 @@ RUN \
     pulseaudio \
     pulseaudio-utils \
     python3 \
+    python3-cffi \
     python3-venv \
     python3-gi \
     software-properties-common \
@@ -317,8 +322,12 @@ RUN \
     | tar xzvf - -C /usr/share/themes/Clearlooks/openbox-3/ && \
   echo "**** cleanup ****" && \
   apt-get purge -y --autoremove \
+    g++ \
+    gcc \
     libcairo2-dev \
+    libffi-dev \
     libgirepository-2.0-dev \
+    make \
     python3-dev && \
   apt-get autoclean && \
   rm -rf \
