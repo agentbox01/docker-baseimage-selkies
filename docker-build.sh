@@ -23,7 +23,7 @@ command -v docker >/dev/null 2>&1 || {
 }
 
 IMAGE=registry-hx.airacloud.net/aira/linuxserver/baseimage-selkies
-TAG=${TAG:-arm64v8-ubunturesolute}
+TAG=${TAG:-rk3588-ubunturesolute}
 build_args=()
 
 if [[ -n "${BUILD_ARGS:-}" ]]; then
