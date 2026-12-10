@@ -3,6 +3,10 @@
 # project information
 project_name: baseimage-selkies
 changelogs:
+  - {date: "10.12.26:", desc: "Retry transient Pelorus download failures on ARM64 builds."}
+  - {date: "10.12.26:", desc: "Bundle the RK3588 ARM64 Selkies hardware runtime and defaults."}
+  - {date: "08.12.26:", desc: "Add guarded RK3588 MPP and RGA hardware acceleration for ARM64."}
+  - {date: "27.11.26:", desc: "Install system cffi for Python 3.14 ARM64 builds."}
   - {date: "26.11.26:", desc: "Remove Docker-in-Docker, build tools, and non-RK3588 GPU drivers from the runtime image."}
 full_custom_readme: |
   {% raw -%}

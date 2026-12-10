@@ -109,6 +109,7 @@ ENV DISPLAY=:1 \
     SHELL=/bin/bash \
     TITLE=Selkies
 
+
 RUN \
   echo "**** configure Ubuntu ARM64 apt mirror ****" && \
   find /etc/apt -type f \( -name '*.sources' -o -name '*.list' \) -exec sed -i \
@@ -209,6 +210,7 @@ RUN \
     pulseaudio-utils \
     python3 \
     python3-cffi \
+    python3-pil \
     python3-venv \
     python3-gi \
     software-properties-common \
@@ -254,8 +256,8 @@ RUN \
   mkdir -p /tmp/pelorus && \
   PELORUS_RELEASE=$(curl -sX GET "https://api.github.com/repos/linuxserver/pelorus/releases/latest" \
     | jq -r '.tag_name') && \
-  curl -o \
-    /tmp/pelorus.tar.gz -L \
+  curl -fL --retry 5 --retry-all-errors --retry-delay 2 \
+    -o /tmp/pelorus.tar.gz \
     "https://github.com/linuxserver/pelorus/archive/${PELORUS_RELEASE}.tar.gz" && \
   tar xf \
     /tmp/pelorus.tar.gz -C \
@@ -331,6 +333,36 @@ COPY --from=ghcr.io/linuxserver/selkies-layers:arm64v8-ubunturesolute-xvfb / /
 COPY --from=ghcr.io/linuxserver/selkies-layers:arm64v8-ubunturesolute-wtype / /
 COPY --from=ghcr.io/linuxserver/selkies-layers:arm64v8-ubunturesolute-labwc / /
 
+
+ENV DISPLAY=:1 \
+    PERL5LIB=/usr/local/bin \
+    HOME=/config \
+    PULSE_RUNTIME_PATH=/defaults \
+    SELKIES_INTERPOSER=/usr/lib/selkies_input_interposer.so \
+    SELKIES_WEBCAM_INTERPOSER=/usr/lib/selkies_v4l2_interposer.so \
+    DISABLE_DRI3=false \
+    SELKIES_ENCODER="h264enc,h265enc,vp8enc,vp9enc,av1enc,jpeg" \
+    SELKIES_ENABLE_BASIC_AUTH=false \
+    SELKIES_VIDEO_STREAMING_MODE=false \
+    SELKIES_ALLOWED_ORIGINS="*" \
+    SELKIES_RATE_CONTROL_MODE="crf,cbr" \
+    SHELL=/bin/bash \
+    TITLE=Selkies
+
+# RK3588
+ENV LD_LIBRARY_PATH=/opt/compat-lib:/opt/ffmpeg-lib:/usr/lib/aarch64-linux-gnu \
+    PYTHONPATH=/opt/pixelflux-compat \
+    SELKIES_APP_WAYLAND_DISPLAY=wayland-1 \
+    SELKIES_ENCODER=h264enc \
+    SELKIES_FRAMERATE=30 \
+    SELKIES_MODE=websockets \
+    SELKIES_PORT=8081 \
+    SELKIES_VIDEO_STREAMING_MODE=false \
+    SELKIES_WAYLAND_SOCKET_INDEX=2 \
+    SHELL=/bin/bash \
+    TITLE=Selkies
+COPY /arm64-root /
+
 # ports and volumes
-EXPOSE 3000 3001
+EXPOSE 3000 3001 8081
 VOLUME /config
