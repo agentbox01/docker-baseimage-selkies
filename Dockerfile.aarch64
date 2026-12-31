@@ -27,6 +27,11 @@ ENV DISPLAY=:1 \
     TITLE=Selkies
 
 RUN \
+  echo "**** configure Ubuntu ARM64 apt mirror ****" && \
+  find /etc/apt -type f \( -name '*.sources' -o -name '*.list' \) -exec sed -i \
+    's|ports.ubuntu.com/ubuntu-ports|mirrors.aliyun.com/ubuntu-ports|g' {} +
+
+RUN \
   echo "**** enable locales ****" && \
   sed -i \
     '/locale/d' \
@@ -37,7 +42,6 @@ RUN \
     'path-exclude=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc' \
     > /etc/dpkg/dpkg.cfg.d/selkies-fonts && \
   echo "**** install deps ****" && \
-  curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
   apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
     at-spi2-core \
@@ -176,10 +180,7 @@ RUN \
     zlib1g \
     zstd && \
   echo "**** create venv ****" && \
-  python3 \
-    -m venv \
-    --system-site-packages \
-    /lsiopy && \
+  python3  -m venv --system-site-packages /lsiopy && \
   echo "**** add icon ****" && \
   mkdir -p \
     /usr/share/selkies/www && \
